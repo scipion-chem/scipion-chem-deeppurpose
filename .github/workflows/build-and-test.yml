@@ -31,6 +31,32 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: ../scipion/scipion3 installp -p . --devel
       
+      # TEMPORAL: diagnostico del descubrimiento de tests. Quitar este paso cuando se resuelva.
+      - name: Debug test discovery
+        working-directory: ${{ github.workspace }}/../
+        env:
+          TEST_MODULE: ${{ vars.FOLDER_WITH_VERSION }}
+        run: |
+          echo "::group::1. Plugins registrados en Scipion"
+          ./scipion/scipion3 python -c "from pyworkflow.plugin import Domain; print(sorted(Domain.getPlugins().keys()))" || true
+          echo "::endgroup::"
+
+          echo "::group::2. Ruta del plugin y existencia de tests/"
+          ./scipion/scipion3 python -c "import os, $TEST_MODULE as m; p = m.__path__[0]; print('plugin path:', p); print('top_level_dir:', os.path.dirname(p)); print('tests dir existe:', os.path.exists(os.path.join(p, 'tests')))" || true
+          echo "::endgroup::"
+
+          echo "::group::3. Import directo del modulo de tests (traceback completo si falla)"
+          ./scipion/scipion3 python -c "import importlib; importlib.import_module('$TEST_MODULE.tests.test_$TEST_MODULE'); print('IMPORT OK')" || true
+          echo "::endgroup::"
+
+          echo "::group::4. Import de pwchem.tests por separado"
+          ./scipion/scipion3 python -c "import pwchem.tests; print('pwchem.tests IMPORT OK')" || true
+          echo "::endgroup::"
+
+          echo "::group::5. Salida real de 'scipion3 test --grep'"
+          ./scipion/scipion3 test --grep $TEST_MODULE 2>&1 || true
+          echo "::endgroup::"
+
       - name: Run tests
         working-directory: ${{ github.workspace }}/../
         env:
