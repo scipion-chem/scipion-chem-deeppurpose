@@ -77,7 +77,7 @@ def main():
 
     print(f'Downloading pretrained model {modelName}...')
     try:
-      # download_pretrained_model creates <save_dir>/pretrained_models/<folder> and returns it
+      # download_pretrained_model
       modelDir = os.path.abspath(download_pretrained_model(modelName, save_dir=args.outDir))
     except Exception as e:
       print(f'Download of "{modelName}" raised: {e}', file=sys.stderr)
