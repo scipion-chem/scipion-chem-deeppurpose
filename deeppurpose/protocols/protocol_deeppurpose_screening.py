@@ -358,9 +358,7 @@ Notes
       else:
         config = deeppurposePlugin.getModelConfig(mDir)
         if not config.get('target_encoding'):
-          errors.append('That model has no protein encoder, so it cannot predict interactions. '
-                        'It looks like a compound property model: use the "deeppurpose ligand '
-                        'property" protocol instead.')
+          errors.append('That model has no protein encoder, so it cannot predict interactions.')
     return errors
 
   def _warnings(self):

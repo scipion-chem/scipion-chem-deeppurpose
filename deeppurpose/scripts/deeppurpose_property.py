@@ -57,7 +57,7 @@ def predictModel(modelDir, smiles, batchSize=None):
   if batchSize:
     net.config['batch_size'] = batchSize
 
-  # A dummy label is needed by data_process; it is not used for prediction
+  # A dummy label is needed by data_process - it is not used for prediction
   df = data_process(X_drug=smiles, y=[0] * len(smiles), drug_encoding=config['drug_encoding'],
                     split_method='no_split')
   return np.array(net.predict(df)), bool(config.get('binary', False))
