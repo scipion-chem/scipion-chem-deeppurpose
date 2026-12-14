@@ -58,8 +58,8 @@ multilayer perceptron that predicts a single endpoint. Several endpoints can be 
 same run: each one is an independent pretrained model, and each one adds its own attribute to the
 output molecules.
 
-The protocol only annotates, it does not filter. Use the pwchem ligand filtering protocols
-afterwards to select molecules on the predicted values, so that the thresholds stay visible and
+The protocol only annotates, it does not filter. Use the pwchem ligand filtering protocols afterwards
+to select molecules on the predicted values, so that the thresholds stay visible and
 editable in the workflow.
 
 Endpoints

@@ -33,7 +33,7 @@ from pwchem.utils import assertHandle
 from ..protocols import ProtDeepPurposeScreening, ProtDeepPurposeLigandProperty
 from ..constants import PRETRAINED_DTI_MODELS
 
-# Smallest CPU-friendly model: no MPNN graph featurization and no DGL dependency
+# Smallest CPU-friendly model
 TEST_MODEL = 'Morgan_AAC_BindingDB'
 
 

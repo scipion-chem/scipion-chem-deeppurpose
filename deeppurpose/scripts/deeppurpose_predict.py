@@ -61,7 +61,7 @@ def checkModel(modelDir, expected):
   got = (str(config.get('drug_encoding')).lower(), str(config.get('target_encoding')).lower())
   if expected and got != tuple(e.lower() for e in expected):
     sys.exit(f'Model directory {modelDir} holds a {got[0]}/{got[1]} model, but '
-             f'{expected[0]}/{expected[1]} was requested. This is an upstream naming collision: '
+             f'{expected[0]}/{expected[1]} was requested. This is a naming collision: '
              f'remove that directory and download the model again.')
   return config
 

@@ -358,14 +358,12 @@ Notes
       else:
         config = deeppurposePlugin.getModelConfig(mDir)
         if not config.get('target_encoding'):
-          errors.append('That model has no protein encoder, so it cannot predict interactions. '
-                        'It looks like a compound property model: use the "deeppurpose ligand '
-                        'property" protocol instead.')
+          errors.append('That model has no protein encoder, so it cannot predict interactions.')
     return errors
 
   def _warnings(self):
     warns = []
-    dEnc, tEnc = self.getModelEncodings()
+    _, tEnc = self.getModelEncodings()
 
     # The input sequences may not be readable yet while the form is being filled
     try:
@@ -393,7 +391,7 @@ Notes
   def _summary(self):
     summ = []
     if os.path.exists(self.getInteractionsFile()):
-      intDic, seqNames, molNames = self.parseInteractionsFile(self.getInteractionsFile())
+      _, seqNames, molNames = self.parseInteractionsFile(self.getInteractionsFile())
       summ.append(f'{len(molNames)} molecules screened against {len(seqNames)} sequence(s)')
       summ.append(f'Model(s): {", ".join(self.getModelNames())}')
       summ.append(f'Scores reported in {self.getScoreUnits()}')

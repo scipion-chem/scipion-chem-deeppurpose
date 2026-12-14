@@ -39,9 +39,6 @@ MODEL_FILES = ['model.pt', 'config.pkl']
 
 ################################# PRETRAINED MODELS ####################################
 # Names accepted by DeepPurpose.utils.download_pretrained_model (looked up lower-cased).
-# 'Morgan_CNN_KIBA' is deliberately left out: upstream it shares its destination folder
-# ('model_morgan_aac_kiba') with 'Morgan_AAC_KIBA', so asking for one silently returns the
-# other. See the DEEPPURPOSE_KNOWLEDGE.md notes.
 PRETRAINED_DTI_MODELS = [
   'MPNN_CNN_BindingDB', 'Morgan_CNN_BindingDB', 'CNN_CNN_BindingDB', 'Morgan_AAC_BindingDB',
   'Daylight_AAC_BindingDB', 'Transformer_CNN_BindingDB',
