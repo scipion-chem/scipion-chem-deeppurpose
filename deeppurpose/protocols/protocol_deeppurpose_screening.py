@@ -363,7 +363,7 @@ Notes
 
   def _warnings(self):
     warns = []
-    dEnc, tEnc = self.getModelEncodings()
+    _, tEnc = self.getModelEncodings()
 
     # The input sequences may not be readable yet while the form is being filled
     try:
@@ -391,7 +391,7 @@ Notes
   def _summary(self):
     summ = []
     if os.path.exists(self.getInteractionsFile()):
-      intDic, seqNames, molNames = self.parseInteractionsFile(self.getInteractionsFile())
+      _, seqNames, molNames = self.parseInteractionsFile(self.getInteractionsFile())
       summ.append(f'{len(molNames)} molecules screened against {len(seqNames)} sequence(s)')
       summ.append(f'Model(s): {", ".join(self.getModelNames())}')
       summ.append(f'Scores reported in {self.getScoreUnits()}')
